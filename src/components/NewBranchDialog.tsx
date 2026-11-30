@@ -125,6 +125,20 @@ export class NewBranchDialog extends React.Component<
   }
 
   /**
+   * Resets the base branch to the current branch when the dialog opens.
+   *
+   * The dialog stays mounted while the user switches or deletes branches, so
+   * the base branch picked when it was created may be stale or gone.
+   *
+   * @param prevProps - previous component properties
+   */
+  componentDidUpdate(prevProps: INewBranchDialogProps): void {
+    if (this.props.open && !prevProps.open) {
+      this.setState({ base: this.props.currentBranch || '' });
+    }
+  }
+
+  /**
    * Renders a dialog for creating a new branch.
    *
    * @returns React element
