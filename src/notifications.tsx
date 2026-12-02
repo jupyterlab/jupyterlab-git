@@ -1,4 +1,9 @@
-import { Dialog, Notification, showErrorMessage } from '@jupyterlab/apputils';
+import {
+  Dialog,
+  Notification,
+  showDialog,
+  showErrorMessage
+} from '@jupyterlab/apputils';
 import { TranslationBundle } from '@jupyterlab/translation';
 import * as React from 'react';
 
@@ -61,9 +66,11 @@ export function showDetails(
           {
             label: trans.__('Details'),
             callback: () => {
-              showErrorMessage(trans.__('Detailed message'), message, [
-                Dialog.okButton({ label: trans.__('Dismiss') })
-              ]);
+              showDialog({
+                title: trans.__('Detailed message'),
+                body: <pre style={{ whiteSpace: 'pre-wrap' }}>{message}</pre>,
+                buttons: [Dialog.okButton({ label: trans.__('Dismiss') })]
+              });
             },
             displayType: 'warn'
           } as Notification.IAction
