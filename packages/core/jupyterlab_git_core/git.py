@@ -188,8 +188,16 @@ async def execute(
         env: "Optional[Dict[str, str]]" = None,
         is_binary=is_binary,
     ) -> "Tuple[int, str, str]":
+        # Detach from stdin and the controlling terminal (ignored on Windows)
+        # so ssh/git cannot hang waiting for interactive /dev/tty prompts.
         process = subprocess.Popen(
-            cmdline, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=cwd, env=env
+            cmdline,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            cwd=cwd,
+            env=env,
+            start_new_session=True,
         )
         output, error = process.communicate()
         if is_binary:
