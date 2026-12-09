@@ -1854,6 +1854,7 @@ export function createGitMenu(
     CommandIDs.gitInit,
     CommandIDs.gitClone,
     CommandIDs.gitMerge,
+    CommandIDs.gitRebase,
     CommandIDs.gitPush,
     CommandIDs.gitPull,
     CommandIDs.gitResetToRemote,
