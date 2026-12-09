@@ -209,6 +209,38 @@ describe('BranchMenu', () => {
       });
     });
 
+    it('should allow merging but hide deletion for a protected local branch', () => {
+      const branches = [
+        {
+          is_current_branch: false,
+          is_remote_branch: false,
+          name: 'main',
+          upstream: '',
+          top_commit: '',
+          tag: ''
+        }
+      ];
+
+      render(
+        <BranchMenu
+          {...createProps({
+            currentBranch: 'current',
+            branches,
+            protectedBranches: ['main']
+          })}
+        />
+      );
+
+      expect(
+        screen.queryByRole('button', { name: 'Delete this branch locally' })
+      ).not.toBeInTheDocument();
+      expect(
+        screen.getByRole('button', {
+          name: 'Merge this branch into the current one'
+        })
+      ).toBeInTheDocument();
+    });
+
     it('should call delete branch when clicked on the delete button', async () => {
       const mockDialog = showDialog as jest.MockedFunction<typeof showDialog>;
       let resolveDialog: (value?: unknown) => void;
