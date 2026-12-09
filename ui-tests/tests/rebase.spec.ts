@@ -32,9 +32,8 @@ test.describe('Rebase', () => {
     await page.getByRole('heading', { name: 'History' }).click();
 
     // Rebase on master
-    await page.getByRole('main').press('Control+Shift+C');
-    await page.getByRole('textbox', { name: 'SEARCH' }).fill('rebase');
-    await page.getByText('Rebase branch…').click();
+    await page.locator('[aria-label="main menu"] >> text=Git').click();
+    await page.getByRole('menuitem', { name: 'Rebase branch…' }).click();
     await page.getByRole('button', { name: 'master' }).click();
     await page.getByRole('button', { name: 'Rebase' }).click();
 
