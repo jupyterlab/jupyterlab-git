@@ -371,5 +371,66 @@ describe('BranchMenu', () => {
       expect(spy).toHaveBeenCalledTimes(0);
       spy.mockRestore();
     });
+
+    it('should base a new branch on the current branch after switching away from the branch the menu was opened on', async () => {
+      const spy = jest.spyOn(GitExtension.prototype, 'checkout');
+
+      const { rerender } = render(
+        <BranchMenu
+          {...createProps({ branching: true, currentBranch: 'feature-1' })}
+        />
+      );
+      // Switch to main, then delete feature-1
+      rerender(
+        <BranchMenu
+          {...createProps({
+            branching: true,
+            currentBranch: 'main',
+            branches: BRANCHES.filter(branch => branch.name !== 'feature-1')
+          })}
+        />
+      );
+
+      await userEvent.click(screen.getByRole('button', { name: 'New Branch' }));
+      await userEvent.type(
+        screen.getByRole('textbox', { name: 'Enter a branch name' }),
+        'branch1'
+      );
+      await userEvent.click(
+        screen.getByRole('button', { name: 'Create Branch' })
+      );
+
+      expect(spy).toHaveBeenCalledWith({
+        newBranch: true,
+        branchname: 'branch1',
+        startpoint: 'main'
+      });
+      spy.mockRestore();
+    });
+
+    it('should base a new branch on the branch picked in the dialog', async () => {
+      const spy = jest.spyOn(GitExtension.prototype, 'checkout');
+
+      render(<BranchMenu {...createProps({ branching: true })} />);
+
+      await userEvent.click(screen.getByRole('button', { name: 'New Branch' }));
+      await userEvent.type(
+        screen.getByRole('textbox', { name: 'Enter a branch name' }),
+        'branch1'
+      );
+      await userEvent.click(
+        screen.getByTitle('Create a new branch based on: feature-2')
+      );
+      await userEvent.click(
+        screen.getByRole('button', { name: 'Create Branch' })
+      );
+
+      expect(spy).toHaveBeenCalledWith({
+        newBranch: true,
+        branchname: 'branch1',
+        startpoint: 'feature-2'
+      });
+      spy.mockRestore();
+    });
   });
 });
