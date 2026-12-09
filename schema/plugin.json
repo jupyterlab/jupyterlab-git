@@ -59,6 +59,13 @@
       "description": "Number of (most recent) commits shown in the history log",
       "default": 25
     },
+    "protectedBranches": {
+      "type": "array",
+      "title": "Protect local branches from deletion",
+      "description": "Exact names of local branches that cannot be deleted from the Git branch menu.",
+      "items": { "type": "string" },
+      "default": []
+    },
     "refreshIfHidden": {
       "type": "boolean",
       "title": "Refresh if the Git tab is hidden",
