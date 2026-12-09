@@ -478,6 +478,9 @@ export class GitPanel extends React.Component<IGitPanelProps, IGitPanelState> {
         <BranchMenu
           currentBranch={this.state.currentBranch}
           branches={this.state.branches}
+          protectedBranches={
+            this.props.settings.composite['protectedBranches'] as string[]
+          }
           branching={branching}
           commands={this.props.commands}
           model={this.props.model}

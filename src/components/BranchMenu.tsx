@@ -103,6 +103,11 @@ export interface IBranchMenuProps {
   branches: Git.IBranch[];
 
   /**
+   * Exact names of local branches protected from deletion.
+   */
+  protectedBranches?: string[];
+
+  /**
    * Boolean indicating whether branching is disabled.
    */
   branching: boolean;
@@ -285,17 +290,19 @@ export class BranchMenu extends React.Component<
         <span className={nameClass}>{branch.name}</span>
         {!branch.is_remote_branch && !isActive && (
           <>
-            <ActionButton
-              className={hiddenButtonStyle}
-              icon={trashIcon}
-              title={this.props.trans.__('Delete this branch locally')}
-              onClick={async (
-                event?: React.MouseEvent<HTMLButtonElement, MouseEvent>
-              ) => {
-                event?.stopPropagation();
-                await this._onDeleteBranch(branch.name);
-              }}
-            />
+            {!this.props.protectedBranches?.includes(branch.name) && (
+              <ActionButton
+                className={hiddenButtonStyle}
+                icon={trashIcon}
+                title={this.props.trans.__('Delete this branch locally')}
+                onClick={async (
+                  event?: React.MouseEvent<HTMLButtonElement, MouseEvent>
+                ) => {
+                  event?.stopPropagation();
+                  await this._onDeleteBranch(branch.name);
+                }}
+              />
+            )}
             <ActionButton
               className={hiddenButtonStyle}
               icon={mergeIcon}
@@ -376,7 +383,10 @@ export class BranchMenu extends React.Component<
         Dialog.warnButton({ label: this.props.trans.__('Delete') })
       ]
     });
-    if (acknowledgement.button.accept) {
+    if (
+      acknowledgement.button.accept &&
+      !this.props.protectedBranches?.includes(branchName)
+    ) {
       try {
         await this.props.model.deleteBranch(branchName);
         await this.props.model.refreshBranch();
