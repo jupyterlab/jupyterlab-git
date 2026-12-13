@@ -703,6 +703,71 @@ async def test_content_notebook_working(jp_fetch, jp_root_dir):
     assert payload["content"] == content
 
 
+async def test_content_root_gitignore_working(jp_fetch, jp_root_dir):
+    # Given
+    local_path = jp_root_dir / "test_path"
+    local_path.mkdir(parents=True)
+    content = "*.log\n*.tmp\n"
+    (local_path / ".gitignore").write_text(content)
+
+    # When
+    body = {
+        "filename": ".gitignore",
+        "reference": {"special": "WORKING"},
+    }
+    response = await jp_fetch(
+        NAMESPACE, local_path.name, "content", body=json.dumps(body), method="POST"
+    )
+
+    # Then
+    assert response.code == 200
+    payload = json.loads(response.body)
+    assert payload["content"] == content
+
+
+async def test_content_root_gitignore_working_deleted(jp_fetch, jp_root_dir):
+    # Given
+    local_path = jp_root_dir / "test_path"
+    local_path.mkdir(parents=True)
+
+    # When
+    body = {
+        "filename": ".gitignore",
+        "reference": {"special": "WORKING"},
+    }
+    response = await jp_fetch(
+        NAMESPACE, local_path.name, "content", body=json.dumps(body), method="POST"
+    )
+
+    # Then
+    assert response.code == 200
+    payload = json.loads(response.body)
+    assert payload["content"] == ""
+
+
+@pytest.mark.parametrize("filename", ["sub/.gitignore", ".env"])
+async def test_content_other_hidden_files_stay_hidden(jp_fetch, jp_root_dir, filename):
+    # Given
+    local_path = jp_root_dir / "test_path"
+    target = local_path / filename
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("secret=1\n")
+
+    # When
+    body = {
+        "filename": filename,
+        "reference": {"special": "WORKING"},
+    }
+    response = await jp_fetch(
+        NAMESPACE, local_path.name, "content", body=json.dumps(body), method="POST"
+    )
+
+    # Then
+    assert response.code == 200
+    payload = json.loads(response.body)
+    assert payload["content"] == ""
+
+
 @patch("jupyterlab_git_core.git.execute")
 async def test_content_index(mock_execute, jp_fetch, jp_root_dir):
     # Given
