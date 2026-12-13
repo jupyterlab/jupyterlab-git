@@ -26,6 +26,15 @@ For older versions of JupyterLab, go to:
 - Open the Git extension from the _Git_ tab on the left panel
 - [Set up authentication](#authentication-to-remote-repository-hosts)
 
+### View a file's history
+
+In the file browser, right-click a tracked file and choose **Git** → **History**.
+The Git panel opens its **History** section and lists the commits that changed
+the file. For a text file or notebook, select a commit to open its diff.
+
+To return to the repository history, hover over the file name in the History
+section and click **Discard file history**.
+
 ## Install
 
 > **Note for users upgrading from a previous version:**
