@@ -1739,6 +1739,10 @@ class Git:
                     or error.log_message.startswith("file or directory does not exist:")
                 )
             ):
+                if filename == ".gitignore":
+                    response = self.read_file(os.path.join(path, ".gitignore"))
+                    if response["code"] == 0:
+                        return response["content"]
                 return ""
             raise error
         return model["content"]
