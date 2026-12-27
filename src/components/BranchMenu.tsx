@@ -196,12 +196,13 @@ export class BranchMenu extends React.Component<
             title={this.props.trans.__('Filter branch menu')}
           />
           {this.state.filter ? (
-            <button className={filterClearClass}>
-              <ClearIcon
-                titleAccess={this.props.trans.__('Clear the current filter')}
-                fontSize="small"
-                onClick={this._resetFilter}
-              />
+            <button
+              type="button"
+              className={filterClearClass}
+              aria-label={this.props.trans.__('Clear the current filter')}
+              onClick={this._resetFilter}
+            >
+              <ClearIcon fontSize="small" />
             </button>
           ) : null}
         </div>
