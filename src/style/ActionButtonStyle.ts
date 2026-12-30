@@ -8,7 +8,6 @@ export const actionButtonStyle = style({
   padding: '0px 0px',
   width: '16px',
   border: 'none',
-  outline: 'none',
   cursor: 'pointer',
   margin: '0 4px',
 
@@ -39,7 +38,7 @@ export const showButtonOnHover = (() => {
   const styled: NestedCSSProperties = {
     $nest: {}
   };
-  const selector = `&:hover .${hiddenButtonStyle}`;
+  const selector = `&:hover .${hiddenButtonStyle}, &:focus-within .${hiddenButtonStyle}`;
   styled.$nest![selector] = {
     display: 'block'
   };

@@ -27,6 +27,14 @@ describe('FileItem', () => {
   };
 
   describe('#render()', () => {
+    it('puts the named file group in the tab order', () => {
+      render(<FileItem {...props} />);
+      const row = screen.getByRole('group', {
+        name: 'some/file/path/file-name • Modified'
+      });
+      expect(row).toHaveAttribute('tabindex', '0');
+    });
+
     it('should display the full path on hover', () => {
       render(<FileItem {...props} />);
       expect(
