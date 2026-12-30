@@ -50,6 +50,10 @@ export const fileStyle = style(
     listStyleType: 'none',
 
     $nest: {
+      '&:focus-visible': {
+        outline: '2px solid currentColor',
+        outlineOffset: '-2px'
+      },
       '&:hover': {
         backgroundColor: 'var(--jp-layout-color2)'
       }

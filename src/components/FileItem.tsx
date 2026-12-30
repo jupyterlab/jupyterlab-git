@@ -225,6 +225,8 @@ export class FileItem extends React.PureComponent<IFileItemProps> {
 
     return (
       <div
+        role="group"
+        tabIndex={0}
         data-test-selected={this.props.selected}
         data-test-checked={this.props.checked}
         className={this._getFileClass()}
