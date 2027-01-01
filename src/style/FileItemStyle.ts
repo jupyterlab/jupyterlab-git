@@ -116,12 +116,17 @@ export const gitMarkBoxStyle = style({
 
 export const checkboxLabelStyle = style({
   display: 'flex',
-  alignItems: 'center'
+  alignItems: 'center',
+  flex: '1 1 auto',
+  // See fileLabelStyle: without this the row cannot shrink below the
+  // full file name, and the actions/status side gets clipped.
+  minWidth: 0
 });
 
 export const checkboxLabelContainerStyle = style({
   display: 'flex',
-  width: '100%'
+  width: '100%',
+  minWidth: 0
 });
 
 export const checkboxLabelLastContainerStyle = style({

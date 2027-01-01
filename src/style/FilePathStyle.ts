@@ -9,6 +9,9 @@ export const fileIconStyle = style({
 
 export const fileLabelStyle = style({
   flex: '1 1 auto',
+  // Allow the label to shrink below the full file name so the ellipsis
+  // engages instead of pushing row actions out of a narrow sidebar.
+  minWidth: 0,
   fontSize: 'var(--jp-ui-font-size1)',
   overflow: 'hidden',
   textOverflow: 'ellipsis',
