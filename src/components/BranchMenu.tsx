@@ -148,6 +148,8 @@ export class BranchMenu extends React.Component<
   CHANGES_ERR_MSG = this.props.trans.__(
     'The current branch contains files with uncommitted changes. Please commit or discard these changes before switching to or creating another branch.'
   );
+  private readonly _filterInput = React.createRef<HTMLInputElement>();
+
   /**
    * Returns a React component for rendering a branch menu.
    *
@@ -188,6 +190,7 @@ export class BranchMenu extends React.Component<
       <div className={filterWrapperClass}>
         <div className={filterClass}>
           <input
+            ref={this._filterInput}
             className={filterInputClass}
             type="text"
             onChange={this._onFilterChange}
@@ -349,8 +352,8 @@ export class BranchMenu extends React.Component<
    * Callback invoked to reset the menu filter.
    */
   private _resetFilter = (): void => {
-    this.setState({
-      filter: ''
+    this.setState({ filter: '' }, () => {
+      this._filterInput.current?.focus();
     });
   };
 
